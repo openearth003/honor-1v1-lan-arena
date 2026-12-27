@@ -1,0 +1,317 @@
+{
+  "server": {
+    "default_port": 8765,
+    "tick_rate": 30,
+    "snapshot_rate": 30
+  },
+  "map": {
+    "width": 2400,
+    "height": 900,
+    "lane_y_min": 210,
+    "lane_y_max": 690,
+    "lane_center_y": 450,
+    "fountains": {
+      "blue": { "x": 120, "y": 450, "radius": 95, "heal_per_sec": 120, "mana_per_sec": 80 },
+      "red": { "x": 2280, "y": 450, "radius": 95, "heal_per_sec": 120, "mana_per_sec": 80 }
+    },
+    "crystals": {
+      "blue": { "id": "blue_crystal", "x": 240, "y": 450, "radius": 52, "max_hp": 3500, "attack": 0, "range": 0 },
+      "red": { "id": "red_crystal", "x": 2160, "y": 450, "radius": 52, "max_hp": 3500, "attack": 0, "range": 0 }
+    },
+    "towers": {
+      "blue": { "id": "blue_tower", "x": 680, "y": 450, "radius": 36, "max_hp": 2400, "attack": 160, "range": 270, "attack_interval": 1.1 },
+      "red": { "id": "red_tower", "x": 1720, "y": 450, "radius": 36, "max_hp": 2400, "attack": 160, "range": 270, "attack_interval": 1.1 }
+    },
+    "bushes": [
+      { "id": "bush_top", "x": 1200, "y": 255, "w": 260, "h": 70 },
+      { "id": "bush_bottom", "x": 1200, "y": 645, "w": 260, "h": 70 }
+    ],
+    "heal_rune": {
+      "x": 1200,
+      "y": 450,
+      "radius": 24,
+      "respawn_sec": 30,
+      "first_spawn_sec": 15,
+      "heal_hp": 180,
+      "heal_mp": 100
+    }
+  },
+  "minions": {
+    "wave_interval": 18.0,
+    "first_wave_delay": 2.0,
+    "melee": {
+      "hp": 320,
+      "attack": 22,
+      "range": 55,
+      "speed": 135,
+      "radius": 15,
+      "attack_interval": 1.0,
+      "gold_reward": 38,
+      "exp_reward": 45
+    },
+    "cannon": {
+      "hp": 520,
+      "attack": 42,
+      "range": 170,
+      "speed": 125,
+      "radius": 20,
+      "attack_interval": 1.3,
+      "gold_reward": 65,
+      "exp_reward": 75
+    }
+  },
+  "economy": {
+    "passive_gold_per_sec": 3.5,
+    "hero_kill_gold": 220,
+    "hero_kill_exp": 160,
+    "tower_kill_gold": 250,
+    "max_level": 15,
+    "base_exp_to_level": 100,
+    "exp_growth": 45,
+    "respawn_base_sec": 5.0,
+    "respawn_per_level_sec": 1.0,
+    "recall_channel_sec": 3.0
+  },
+  "heroes": {
+    "ruirui_1": {
+      "id": "ruirui_1",
+      "name": "睿睿1号",
+      "title": "破军剑影",
+      "role": "物理刺客",
+      "focus": "侧重物理攻击",
+      "color": "#f97316",
+      "accent": "#fde047",
+      "attack_type": "physical",
+      "radius": 22,
+      "stats": {
+        "hp": 680, "hp_per_level": 62,
+        "mp": 300, "mp_per_level": 25,
+        "hp_regen": 5.0, "mp_regen": 4.0,
+        "ad": 78, "ad_per_level": 9,
+        "ap": 10, "ap_per_level": 1,
+        "armor": 24, "armor_per_level": 3,
+        "mr": 18, "mr_per_level": 2,
+        "move_speed": 245,
+        "attack_speed": 1.05,
+        "attack_range": 82
+      },
+      "radar": { "physical": 95, "magic": 20, "defense": 60, "mobility": 88 },
+      "passive": {
+        "name": "剑意连击",
+        "desc": "每第3次普攻必定暴击，造成145%物理伤害。"
+      },
+      "skills": {
+        "Q": {
+          "name": "疾风突刺",
+          "key": "Q",
+          "cooldown": 5.5,
+          "mana": 40,
+          "type": "dash_line",
+          "range": 240,
+          "width": 52,
+          "base_damage": 110,
+          "ad_ratio": 1.1,
+          "ap_ratio": 0.0,
+          "damage_type": "physical",
+          "desc": "向前疾风突进240码，对路径敌人造成高额物理伤害。"
+        },
+        "W": {
+          "name": "裂甲重斩",
+          "key": "W",
+          "cooldown": 7.0,
+          "mana": 50,
+          "type": "cone_aoe",
+          "range": 155,
+          "radius": 110,
+          "base_damage": 135,
+          "ad_ratio": 1.25,
+          "ap_ratio": 0.0,
+          "damage_type": "physical",
+          "armor_shred": 0.30,
+          "debuff_duration": 3.0,
+          "desc": "挥出重剑斩击扇形区域，造成物理伤害并削弱目标30%护甲。"
+        },
+        "E": {
+          "name": "万剑绝杀",
+          "key": "E",
+          "cooldown": 18.0,
+          "mana": 90,
+          "type": "target_aoe",
+          "range": 260,
+          "radius": 125,
+          "base_damage": 230,
+          "ad_ratio": 1.55,
+          "ap_ratio": 0.0,
+          "missing_hp_ratio": 0.22,
+          "damage_type": "physical",
+          "desc": "跃向目标区域发动终结剑阵，附带目标已损生命值22%的斩杀物理伤害。"
+        }
+      }
+    },
+    "ruirui_2": {
+      "id": "ruirui_2",
+      "name": "睿睿2号",
+      "title": "星穹法尊",
+      "role": "元素法师",
+      "focus": "侧重魔法攻击",
+      "color": "#a855f7",
+      "accent": "#38bdf8",
+      "attack_type": "magic",
+      "radius": 20,
+      "stats": {
+        "hp": 540, "hp_per_level": 46,
+        "mp": 460, "mp_per_level": 45,
+        "hp_regen": 4.0, "mp_regen": 8.0,
+        "ad": 42, "ad_per_level": 3,
+        "ap": 85, "ap_per_level": 11,
+        "armor": 15, "armor_per_level": 2,
+        "mr": 26, "mr_per_level": 3,
+        "move_speed": 225,
+        "attack_speed": 0.85,
+        "attack_range": 245
+      },
+      "radar": { "physical": 25, "magic": 96, "defense": 42, "mobility": 58 },
+      "passive": {
+        "name": "奥术回响",
+        "desc": "释放技能后获得15%移速加成1.5秒，技能命中回复15点法力。"
+      },
+      "skills": {
+        "Q": {
+          "name": "奥术飞弹",
+          "key": "Q",
+          "cooldown": 4.5,
+          "mana": 45,
+          "type": "projectile",
+          "range": 430,
+          "speed": 640,
+          "radius": 24,
+          "base_damage": 115,
+          "ad_ratio": 0.0,
+          "ap_ratio": 1.15,
+          "damage_type": "magic",
+          "desc": "发射高速星穹魔弹，对首个命中敌人造成高额魔法伤害。"
+        },
+        "W": {
+          "name": "寒冰禁锢",
+          "key": "W",
+          "cooldown": 8.5,
+          "mana": 65,
+          "type": "ground_aoe",
+          "range": 340,
+          "radius": 100,
+          "delay": 0.2,
+          "base_damage": 125,
+          "ad_ratio": 0.0,
+          "ap_ratio": 0.95,
+          "damage_type": "magic",
+          "slow_amount": 0.45,
+          "debuff_duration": 2.2,
+          "desc": "在指定位置召唤冰霜法阵，造成魔法伤害并减速45%持续2.2秒。"
+        },
+        "E": {
+          "name": "陨星天降",
+          "key": "E",
+          "cooldown": 20.0,
+          "mana": 110,
+          "type": "ground_aoe",
+          "range": 400,
+          "radius": 145,
+          "delay": 0.45,
+          "base_damage": 270,
+          "ad_ratio": 0.0,
+          "ap_ratio": 1.65,
+          "damage_type": "magic",
+          "desc": "引导星辰陨石砸向目标区域，短暂预警后造成毁灭性魔法爆发。"
+        }
+      }
+    },
+    "yangyang_1": {
+      "id": "yangyang_1",
+      "name": "阳阳1号",
+      "title": "圣辉守护",
+      "role": "全能战士",
+      "focus": "能力平均均衡",
+      "color": "#10b981",
+      "accent": "#fbbf24",
+      "attack_type": "hybrid",
+      "radius": 22,
+      "stats": {
+        "hp": 640, "hp_per_level": 58,
+        "mp": 360, "mp_per_level": 35,
+        "hp_regen": 6.5, "mp_regen": 5.5,
+        "ad": 62, "ad_per_level": 6,
+        "ap": 55, "ap_per_level": 6,
+        "armor": 22, "armor_per_level": 3,
+        "mr": 22, "mr_per_level": 3,
+        "move_speed": 235,
+        "attack_speed": 0.95,
+        "attack_range": 135
+      },
+      "radar": { "physical": 72, "magic": 70, "defense": 78, "mobility": 72 },
+      "passive": {
+        "name": "均衡之道",
+        "desc": "生命低于50%时获得10%减伤；技能伤害的15%转化为自身生命回复。"
+      },
+      "skills": {
+        "Q": {
+          "name": "圣光冲锋",
+          "key": "Q",
+          "cooldown": 6.0,
+          "mana": 45,
+          "type": "dash_line",
+          "range": 205,
+          "width": 54,
+          "base_damage": 95,
+          "ad_ratio": 0.7,
+          "ap_ratio": 0.6,
+          "damage_type": "magic",
+          "slow_amount": 0.25,
+          "debuff_duration": 1.2,
+          "desc": "向前方冲锋突进，造成双修伤害并短暂减速沿途敌人。"
+        },
+        "W": {
+          "name": "守护圣盾",
+          "key": "W",
+          "cooldown": 8.0,
+          "mana": 55,
+          "type": "self_buff_aoe",
+          "range": 0,
+          "radius": 140,
+          "base_damage": 85,
+          "ad_ratio": 0.5,
+          "ap_ratio": 0.6,
+          "damage_type": "magic",
+          "shield_base": 140,
+          "shield_ap_ratio": 0.6,
+          "heal_base": 55,
+          "heal_ap_ratio": 0.35,
+          "buff_duration": 3.0,
+          "desc": "展开圣盾吸收伤害并回复生命，同时对周围敌人造成圣光冲击。"
+        },
+        "E": {
+          "name": "天威裁决",
+          "key": "E",
+          "cooldown": 17.0,
+          "mana": 95,
+          "type": "target_aoe",
+          "range": 280,
+          "radius": 135,
+          "base_damage": 185,
+          "ad_ratio": 0.9,
+          "ap_ratio": 0.9,
+          "damage_type": "magic",
+          "stun_duration": 0.9,
+          "desc": "跳跃至目标区域降下圣辉裁决，造成双修爆发并眩晕敌人0.9秒。"
+        }
+      }
+    }
+  },
+  "shop_items": [
+    { "id": "blade_of_ruin", "name": "破军之刃", "cost": 450, "desc": "+35 物理攻击, +10% 暴击率", "stats": { "ad": 35, "crit": 0.10 } },
+    { "id": "arcane_hat", "name": "博学者之怒", "cost": 450, "desc": "+55 魔法攻击, +10% 冷却缩减", "stats": { "ap": 55, "cdr": 0.10 } },
+    { "id": "omen_armor", "name": "不祥征兆", "cost": 420, "desc": "+240 生命值, +22 护甲", "stats": { "hp": 240, "armor": 22 } },
+    { "id": "witch_cloak", "name": "魔女斗篷", "cost": 420, "desc": "+220 生命值, +24 魔抗", "stats": { "hp": 220, "mr": 24 } },
+    { "id": "swift_boots", "name": "急速战靴", "cost": 300, "desc": "+35 移动速度, +15% 攻速", "stats": { "move_speed": 35, "attack_speed": 0.15 } },
+    { "id": "balance_jade", "name": "贤者均衡玉", "cost": 460, "desc": "+22 物攻, +30 法强, +150 生命", "stats": { "ad": 22, "ap": 30, "hp": 150 } }
+  ]
+}

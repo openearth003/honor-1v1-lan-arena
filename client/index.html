@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>王者峡谷 1v1 局域网对战</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 大厅与选英雄界面 -->
+  <div id="lobby-screen" class="lobby-screen">
+    <div class="lobby-backdrop"></div>
+
+    <div class="lobby-container">
+      <!-- 顶部标题栏 -->
+      <header class="lobby-header">
+        <div class="brand-group">
+          <div class="brand-emblem">⚔</div>
+          <div>
+            <h1 class="brand-title">王者峡谷 1v1 局域网对战</h1>
+            <p class="brand-subtitle">HONOR LAN ARENA · 实时 30Hz 同步 · 零依赖极速开黑</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="lobby-mute-btn" class="icon-pill-btn" type="button" title="静音/开启音效">
+            <span class="mute-icon">🔊</span>
+            <span class="mute-label">音效开启</span>
+          </button>
+          <div id="conn-status" class="conn-badge status-connecting">
+            <span class="status-dot"></span>
+            <span id="conn-status-text">连接服务器中...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 局域网邀请 & 昵称栏 -->
+      <section class="utility-bar panel-card">
+        <div class="lan-invite-box">
+          <span class="utility-label">局域网联机地址</span>
+          <div class="lan-url-wrap">
+            <code id="lan-url-display" class="lan-url-code">等待服务端分配...</code>
+            <div id="lan-url-extra" class="lan-url-extra hidden"></div>
+          </div>
+          <button id="copy-lan-btn" class="gold-outline-btn" type="button">
+            <span>📋</span> 一键复制链接
+          </button>
+        </div>
+
+        <div class="nickname-box">
+          <label for="player-name-input" class="utility-label">召唤师昵称</label>
+          <div class="nickname-input-wrap">
+            <input
+              id="player-name-input"
+              type="text"
+              maxlength="14"
+              placeholder="输入你的昵称"
+              autocomplete="off"
+            />
+            <button id="save-name-btn" class="subtle-btn" type="button">确定</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1v1 对阵双方槽位 -->
+      <section class="vs-section">
+        <div id="slot-blue" class="team-slot team-blue panel-card">
+          <div class="team-banner">
+            <span class="team-tag">蓝方阵营</span>
+            <span id="blue-self-tag" class="self-tag hidden">我方</span>
+          </div>
+          <div class="slot-body">
+            <div class="slot-avatar blue-avatar" id="blue-avatar">?</div>
+            <div class="slot-info">
+              <div class="slot-player-row">
+                <span id="blue-player-name" class="slot-player-name">等待玩家加入...</span>
+                <span id="blue-bot-tag" class="bot-tag hidden">AI陪练</span>
+              </div>
+              <div id="blue-hero-name" class="slot-hero-name">未选择英雄</div>
+            </div>
+            <div id="blue-ready-badge" class="ready-badge waiting">等待中</div>
+          </div>
+        </div>
+
+        <div class="vs-center">
+          <div class="vs-emblem">VS</div>
+          <div class="vs-mode-label">1v1 单线决斗</div>
+          <button id="bot-toggle-btn" class="bot-toggle-btn" type="button" title="单人测试或等待好友时开启AI陪练">
+            <span class="bot-dot"></span>
+            <span id="bot-toggle-text">AI陪练: 关闭</span>
+          </button>
+        </div>
+
+        <div id="slot-red" class="team-slot team-red panel-card">
+          <div class="team-banner">
+            <span class="team-tag">红方阵营</span>
+            <span id="red-self-tag" class="self-tag hidden">我方</span>
+          </div>
+          <div class="slot-body">
+            <div class="slot-avatar red-avatar" id="red-avatar">?</div>
+            <div class="slot-info">
+              <div class="slot-player-row">
+                <span id="red-player-name" class="slot-player-name">等待对手加入...</span>
+                <span id="red-bot-tag" class="bot-tag hidden">AI陪练</span>
+              </div>
+              <div id="red-hero-name" class="slot-hero-name">未选择英雄</div>
+            </div>
+            <div id="red-ready-badge" class="ready-badge waiting">等待中</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三位英雄选择卡片 -->
+      <section class="hero-select-section">
+        <div class="section-heading">
+          <h2>选择出战英雄</h2>
+          <span class="section-hint">点击英雄卡片切换出战英雄，准备就绪后即可开战</span>
+        </div>
+        <div id="hero-grid" class="hero-grid">
+          <!-- 由 LobbyUI 根据 welcome.config 动态生成 -->
+          <div class="hero-card-skeleton panel-card">正在加载英雄配置...</div>
+        </div>
+      </section>
+
+      <!-- 底部操作与按键说明 -->
+      <footer class="lobby-footer panel-card">
+        <div class="controls-guide">
+          <span class="guide-badge">右键 / 方向键</span> 移动
+          <span class="guide-sep">·</span>
+          <span class="guide-badge">左键 / Space / A</span> 普攻
+          <span class="guide-sep">·</span>
+          <span class="guide-badge">Q / W / E</span> 技能瞄准与释放
+          <span class="guide-sep">·</span>
+          <span class="guide-badge">B</span> 回城
+          <span class="guide-sep">·</span>
+          <span class="guide-badge">1-6</span> 快捷买装
+          <button id="lobby-control-mode-btn" class="mode-switch-pill" type="button" title="切换经典MOBA键鼠或WASD移动模式">
+            操作模式: <strong class="control-mode-text">经典MOBA</strong>
+          </button>
+        </div>
+
+        <button id="ready-btn" class="primary-gold-btn" type="button" disabled>
+          准备就绪
+        </button>
+      </footer>
+    </div>
+
+    <!-- 开战倒计时遮罩 -->
+    <div id="countdown-overlay" class="countdown-overlay hidden">
+      <div class="countdown-card">
+        <div class="countdown-sub">双方准备完成 · 全军即将出击</div>
+        <div id="countdown-number" class="countdown-number">3</div>
+        <div class="countdown-tip">摧毁敌方水晶即可获胜</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 实战游戏容器 -->
+  <div id="game-container" class="game-container hidden">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD 交互覆盖层（容器本身不拦截鼠标，仅子控件拦截） -->
+    <div id="hud-overlay" class="hud-overlay">
+      <!-- 顶部中央：比分页 / 计时器 / 延迟 / FPS / 静音 -->
+      <div id="top-match-bar" class="top-match-bar hud-interactive">
+        <div class="top-team blue">
+          <span class="top-team-dot"></span>
+          <span id="hud-blue-hero" class="top-hero-label">蓝方</span>
+          <span id="hud-blue-kda" class="top-kda">0 / 0 · 0兵</span>
+        </div>
+
+        <div class="top-center-clock">
+          <span class="clock-label">对战时间</span>
+          <span id="hud-timer" class="clock-value">00:00</span>
+        </div>
+
+        <div class="top-team red">
+          <span id="hud-red-kda" class="top-kda">0 / 0 · 0兵</span>
+          <span id="hud-red-hero" class="top-hero-label">红方</span>
+          <span class="top-team-dot"></span>
+        </div>
+
+        <div class="top-meta-cluster">
+          <span id="hud-ping" class="meta-badge" title="网络往返延迟">-- ms</span>
+          <span id="hud-fps" class="meta-badge" title="渲染帧率">-- FPS</span>
+          <button id="hud-control-mode-btn" class="meta-btn" type="button" title="切换操作模式 (Tab)：经典MOBA / WASD移动">
+            <span class="control-mode-short">MOBA</span>
+          </button>
+          <button id="mute-btn" class="meta-btn" type="button" title="静音 / 开启音效">🔊</button>
+        </div>
+      </div>
+
+      <!-- 右上角：击杀与战场事件播报 -->
+      <div id="event-feed" class="event-feed"></div>
+
+      <!-- 左下角：快捷装备商店 -->
+      <aside id="quick-shop" class="quick-shop hud-interactive">
+        <div class="shop-header">
+          <div class="shop-title-row">
+            <span class="shop-title">⚔ 快捷商店</span>
+            <span id="shop-gold" class="shop-gold">💰 0</span>
+            <span id="shop-slots" class="shop-slots">0/4</span>
+          </div>
+          <button id="shop-toggle-btn" class="shop-collapse-btn" type="button" title="展开/收起商店">▾</button>
+        </div>
+
+        <div id="shop-body" class="shop-body">
+          <div id="shop-owned-bar" class="shop-owned-bar" title="已装备栏位（最多4件）">
+            <div class="owned-slot empty">空</div>
+            <div class="owned-slot empty">空</div>
+            <div class="owned-slot empty">空</div>
+            <div class="owned-slot empty">空</div>
+          </div>
+          <div id="shop-items-list" class="shop-items-list">
+            <!-- 由 HudUI 根据 config.shop_items 生成 -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- 底部中央：英雄状态 + 技能栏 -->
+      <div id="bottom-action-bar" class="bottom-action-bar hud-interactive">
+        <!-- 英雄头像与属性 -->
+        <div class="hero-status-panel">
+          <div class="portrait-wrap">
+            <div id="hud-hero-portrait" class="hero-portrait">?</div>
+            <div id="hud-level" class="hero-level-badge">1</div>
+          </div>
+          <div class="hero-meta">
+            <div id="hud-hero-name" class="hud-hero-name">英雄</div>
+            <div id="hud-stats-line" class="hud-stats-line">攻 -- · 法 -- · 护 -- · 速 --</div>
+          </div>
+        </div>
+
+        <!-- 血条 / 蓝条 / 经验条 + 技能按钮 -->
+        <div class="vitals-and-skills">
+          <div class="vitals-bars">
+            <div class="bar-row hp-bar-row">
+              <div class="bar-track hp-track">
+                <div id="hud-hp-fill" class="bar-fill hp-fill" style="width: 100%"></div>
+                <div id="hud-shield-fill" class="bar-fill shield-fill" style="width: 0%"></div>
+                <span id="hud-hp-text" class="bar-text">0 / 0</span>
+              </div>
+            </div>
+            <div class="bar-row sub-bars-row">
+              <div class="bar-track mp-track">
+                <div id="hud-mp-fill" class="bar-fill mp-fill" style="width: 100%"></div>
+                <span id="hud-mp-text" class="bar-text">0 / 0</span>
+              </div>
+              <div class="bar-track exp-track">
+                <div id="hud-exp-fill" class="bar-fill exp-fill" style="width: 0%"></div>
+                <span id="hud-exp-text" class="bar-text">EXP 0/100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-row">
+            <button id="btn-recall" class="action-btn utility-skill-btn" type="button" title="回城恢复状态 (快捷键 B)">
+              <span class="key-cap">B</span>
+              <span class="skill-icon-glyph">🌀</span>
+              <span class="skill-short-name">回城</span>
+            </button>
+
+            <button id="btn-attack" class="action-btn utility-skill-btn" type="button" title="普通攻击 (左键 / Space / A)">
+              <span class="key-cap" id="attack-keycap">Space</span>
+              <span class="skill-icon-glyph">⚔</span>
+              <span class="skill-short-name">普攻</span>
+            </button>
+
+            <div id="hud-passive-badge" class="passive-badge" tabindex="0">
+              <span class="passive-tag">被动</span>
+              <span id="hud-passive-name" class="passive-name">天赋</span>
+              <div id="hud-passive-tooltip" class="skill-tooltip"></div>
+            </div>
+
+            <button id="skill-btn-Q" class="action-btn skill-btn" data-slot="Q" type="button">
+              <span class="key-cap skill-keycap">Q</span>
+              <span class="skill-mana-badge" id="skill-mana-Q">40</span>
+              <span class="skill-btn-name" id="skill-name-Q">技能Q</span>
+              <div class="skill-cd-overlay hidden" id="skill-cd-Q">
+                <div class="skill-cd-sweep" id="skill-sweep-Q"></div>
+                <span class="skill-cd-num" id="skill-cd-num-Q">0.0</span>
+              </div>
+              <div class="skill-tooltip" id="skill-tooltip-Q"></div>
+            </button>
+
+            <button id="skill-btn-W" class="action-btn skill-btn" data-slot="W" type="button">
+              <span class="key-cap skill-keycap">W</span>
+              <span class="skill-mana-badge" id="skill-mana-W">50</span>
+              <span class="skill-btn-name" id="skill-name-W">技能W</span>
+              <div class="skill-cd-overlay hidden" id="skill-cd-W">
+                <div class="skill-cd-sweep" id="skill-sweep-W"></div>
+                <span class="skill-cd-num" id="skill-cd-num-W">0.0</span>
+              </div>
+              <div class="skill-tooltip" id="skill-tooltip-W"></div>
+            </button>
+
+            <button id="skill-btn-E" class="action-btn skill-btn" data-slot="E" type="button">
+              <span class="key-cap skill-keycap">E</span>
+              <span class="skill-mana-badge" id="skill-mana-E">90</span>
+              <span class="skill-btn-name" id="skill-name-E">大招E</span>
+              <div class="skill-cd-overlay hidden" id="skill-cd-E">
+                <div class="skill-cd-sweep" id="skill-sweep-E"></div>
+                <span class="skill-cd-num" id="skill-cd-num-E">0.0</span>
+              </div>
+              <div class="skill-tooltip" id="skill-tooltip-E"></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 阵亡复活倒计时横幅 -->
+      <div id="respawn-banner" class="status-banner respawn-banner hidden">
+        <span class="banner-icon">💀</span>
+        <span>英雄已阵亡 · 复活倒计时</span>
+        <strong id="respawn-seconds" class="banner-timer">5.0s</strong>
+      </div>
+
+      <!-- 回城读条 -->
+      <div id="recall-banner" class="status-banner recall-banner hidden">
+        <div class="recall-head">
+          <span>🌀 正在回城</span>
+          <span id="recall-seconds">3.0s</span>
+        </div>
+        <div class="recall-track">
+          <div id="recall-progress-fill" class="recall-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 战斗内轻提示 -->
+      <div id="hud-toast" class="hud-toast hidden"></div>
+    </div>
+  </div>
+
+  <!-- 对局结算弹窗 -->
+  <div id="end-modal" class="end-modal hidden">
+    <div class="end-modal-card panel-card">
+      <div id="end-result-badge" class="end-result-badge victory">VICTORY</div>
+      <h2 id="end-result-title" class="end-result-title">胜利</h2>
+      <p id="end-result-subtitle" class="end-result-subtitle">摧毁敌方水晶 · 对局时长 00:00</p>
+
+      <div id="end-stats-container" class="end-stats-container">
+        <!-- 由 LobbyUI 渲染双方战绩 -->
+      </div>
+
+      <div class="end-actions">
+        <button id="restart-btn" class="primary-gold-btn" type="button">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局 Toast 容器 -->
+  <div id="global-toast-container" class="global-toast-container"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
